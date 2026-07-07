@@ -1,0 +1,60 @@
+:root {
+  --ink-950: #080b16;
+  --white-100: #f5f7fb;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-950);
+  color: var(--white-100);
+  font-family: sans-serif;
+}
+canvas#scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+.brand {
+  padding: 10px 16px;
+  background: rgba(13, 18, 36, 0.5);
+  border-radius: 4px;
+}
+.brand-title {
+  font-size: 20px;
+  letter-spacing: 0.1em;
+}
+.toolbar {
+  pointer-events: auto;
+  align-self: center;
+  display: flex;
+  padding: 10px;
+  background: rgba(13, 18, 36, 0.7);
+  border-radius: 8px;
+}
+.dial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
