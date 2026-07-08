@@ -1,5 +1,3 @@
-const { forwardRef } = require("react");
-
 const G = 3200;
 const SOFTEN = 24;
 const SUN_BASE_MASS = 5200;
@@ -269,7 +267,7 @@ function wireUI() {
   });
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", onPointerUp)
+  canvas.addEventListener("pointerup", onPointerUp);
 }
 
 function loop(now) {
