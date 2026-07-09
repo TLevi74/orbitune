@@ -2,26 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Orbitune — a gravity-powered generative music instrument. Drop stars, watch them orbit, and let the physics play the music.">
+<meta name="color-scheme" content="dark">
 <title>Orbitune</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="scene"></canvas>
+<canvas id="scene" aria-label="Interactive gravity and music canvas"></canvas>
+
 <div class="hud">
   <div class="top-row">
     <div class="brand">
       <span class="brand-title">ORBITUNE</span>
-      <span class="brand-sub">gravity sandbox</span>
+      <span class="brand-sub">gravity, played like an instrument</span>
     </div>
+    <div class="readout" id="readout" aria-hidden="true">0 stars · 0 bodies</div>
   </div>
-  <div class="toolbar">
-    <button class="dial" id="surpriseBtn">✨</button>
-    <button class="dial active" id="gridBtn">◈</button>
-    <button class="dial active" id="trailBtn">☄</button>
-    <button class="dial" id="clearBtn">✕</button>
+
+  <div class="hint" id="hint">tap to drop a star · drag one to bend its pull · hold one to collapse it</div>
+
+  <div class="toolbar" role="toolbar" aria-label="Instrument controls">
+    <button class="dial featured" id="surpriseBtn" title="Fill the sky" aria-label="Surprise me with a new sky">✨<span class="label">Surprise</span></button>
+    <button class="dial active" id="gridBtn" title="Toggle the gravity grid" aria-label="Toggle gravity grid" aria-pressed="true">◈<span class="label">Grid</span></button>
+    <button class="dial active" id="trailBtn" title="Toggle light trails" aria-label="Toggle light trails" aria-pressed="true">☄<span class="label">Trails</span></button>
+    <button class="dial active" id="muteBtn" title="Mute or unmute" aria-label="Mute or unmute sound" aria-pressed="false"><span class="icon" id="muteIcon">🔈</span><span class="label">Sound</span></button>
+    <input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume">
+    <button class="dial" id="clearBtn" title="Clear the sky" aria-label="Clear everything">✕<span class="label">Clear</span></button>
   </div>
 </div>
+
 <script src="script.js"></script>
 </body>
 </html>
