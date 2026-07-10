@@ -154,8 +154,15 @@ function createSun(x,y){
     hue,
     pulse:Math.random()*Math.PI*2,
     spinDir:Math.random()<0.5?1:-1,
-    freq:frequencyForY(y)
+    freq:frequencyForY(y),
+    waveLife:0,
+    waveMaxLife:0.7
   };
+}
+
+function triggerSunWave(sun){
+  if(!sun)return;
+  sun.waveLife=sun.waveMaxLife;
 }
 
 function createPlanetOrbiting(sun,radiusOverride){
@@ -310,6 +317,7 @@ function step(dt){
           p.cumAngle-=Math.sign(p.cumAngle)*Math.PI*2;
           const speedNorm=clamp(Math.hypot(p.vx,p.vy)/420,0,1);
           playTone(dominant.freq*(1+p.radius*0.01),panFor(p.x),0.12+0.26*speedNorm);
+          triggerSunWave(dominant);
           spawnRing(p.x,p.y,dominant.hue);
         }
       }
@@ -321,6 +329,9 @@ function step(dt){
   }
   for(const s of suns){
     s.pulse+=dt*1.6;
+    if(s.waveLife>0){
+      s.waveLife=Math.max(0,s.waveLife-dt);
+    }
   }
   for(let i=particles.length-1;i>=0;i--){
     const pt=particles[i];
@@ -436,7 +447,16 @@ function render(){
   }
 
   for(const s of suns){
-    const r=s.radius*(1+0.08*Math.sin(s.pulse));
+    const waveProgress=s.waveLife>0?1-s.waveLife/s.waveMaxLife:0;
+    const waveRadius=s.radius*(1.6+waveProgress*2.4)+waveProgress*18;
+    if(s.waveLife>0){
+      ctx.strokeStyle=`hsla(${s.hue},95%,78%,${(0.55*(1-waveProgress)).toFixed(3)})`;
+      ctx.lineWidth=1.3+waveProgress*2.6;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,waveRadius,0,Math.PI*2);
+      ctx.stroke();
+    }
+    const r=s.radius*(1+0.08*Math.sin(s.pulse)+waveProgress*0.16);
     const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,r*3);
     g.addColorStop(0,`hsla(${s.hue},90%,88%,0.9)`);
     g.addColorStop(0.25,`hsla(${s.hue},90%,65%,0.55)`);
@@ -614,9 +634,6 @@ function init(){
   buildNebulae();
   wireUI();
   requestAnimationFrame(loop);
-  if(!REDUCED_MOTION){
-    setTimeout(surprise,800);
-  }
 }
 
 if(document.readyState==="loading"){

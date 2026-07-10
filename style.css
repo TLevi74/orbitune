@@ -124,7 +124,7 @@ canvas#scene{
   display:flex;
   align-items:center;
   gap:16px;
-  padding:10px 20px;
+  padding:10px 30px 25px 30px;
   border-radius:999px;
   border:1px solid rgba(217,164,65,0.3);
   background:rgba(13,18,36,0.55);
