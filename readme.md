@@ -4,53 +4,64 @@
 
 ![Orbitune screenshot](screenshot.png)
 
-Orbitune is a website where gravity is the instrument. Click anywhere and a star appears. A body immediately falls into orbit around it. Every time that body completes one full cycle, it plays a note — the pitch is set by where its star sits on the screen, the tone colored by how fast it's moving. Drop a few more stars, drag them around, and you're conducting a tiny solar system, and it composes for you in real time.
+Orbitune is a playful little web app where gravity becomes your musical instrument. Just click anywhere on the screen, and a star appears. Almost immediately, a body starts falling into orbit around it. Each time that body completes a full orbit, it triggers a note—its pitch depends on where the star sits vertically, and the tone shifts based on how quickly it’s moving. Add a few more stars, drag them around, and you’re basically conducting your own tiny solar system—an improvisation that composes itself in real time.
 
 ---
 
-## Why this is different
+## What makes this special
 
-- The **music comes from motion**, not a track — a note fires exactly once per orbital cycle, all emerging from the same simulation.
-- The **visual is the mechanism**, not decoration — the grid you see is the actual field your bodies are falling through, recalculated every frame from every star.
-- The **interface**: tap empty space to create, tap a star to add an orbiting object to it, drag a star to move it, hold a star to remove it.
+- The **music is born from motion**—not from pre-recorded tracks. Every note plays exactly once per orbit, all from the same simulation.
+
+- The **visuals are integral**—the grid you see isn’t just decoration; it’s the actual gravitational field, recalculated every frame based on all the stars.
+
+- The **interface is intuitive**: tap empty space to create a star with a nearby orbiting body, tap a star to add another orbiting object, drag a star to reposition it, or hold a star to remove it.
 
 ## Features
 
-- **gravity simulation** — every body interacts with every star using physics for realistic orbits.
-- **music** — live Web Audio creates notes from orbit, with stereo panning based on position.
-- **Dynamic grid** — a real-time mesh visualizes gravity around stars.
-- **Absorption & growth** — bodies consumed by stars trigger particle bursts, sound effects, and star evolution.
-- **“Surprise me” mode** — generates a full system.
-- **No dependencies** — just three files, no setup, works offline.
+- **Realistic gravity simulation**—each body interacts with every star through physics, producing natural-looking orbits.
 
+- **Live music**—built with Web Audio, generating notes from the orbits, with stereo panning that matches the position.
 
-## How to use it
+- **Dynamic grid**—a visual mesh that shows how gravity flows around your stars.
 
-You don't need this section to enjoy Orbitune — but here's what's happening:
+- **Absorption & growth**—when bodies are eaten by stars, you see particle bursts, hear sound effects, and watch stars evolve.
+
+- **“Surprise me” mode**—creates a full, random system for you to explore.
+
+- **No fuss setup**—just three files, works offline, no dependencies needed.
+
+## How to play
+
+You probably don’t need instructions to enjoy Orbitune, but here’s a quick rundown:
 
 | Gesture | Effect |
 |---|---|
-| Tap / click empty space | Drops a new star, already orbited by one body |
-| Tap / click an existing star | Adds another orbiting body to it |
-| Drag a star | Moves it — every body's orbit bends in real time |
-| Press and hold a star | Removes/Deletes it |
+| Tap or click on empty space | Drops a new star with a single orbiting body |
+| Tap or click on a star | Adds another orbiting body around it |
+| Drag a star | Moves it—your bodies’ orbits shift in real time |
+| Hold down a star | Deletes it |
 
-The toolbar at the bottom: **Surprise** reseeds the sky, **Grid** and **Trails** toggle the two visual layers, **Sound** mutes, and the slider sets volume. **Clear** wipes everything.
+At the bottom, the toolbar: **Surprise** resets the sky with a new system, **Grid** and **Trails** toggle visual layers, **Sound** mutes the audio, and the volume slider adjusts the sound level. **Clear** wipes everything away.
 
-A star's vertical position sets its pitch (higher on screen = higher note); its horizontal position sets its stereo pan.
+A star’s vertical position sets its pitch (higher up = higher note), while its horizontal position controls stereo panning.
 
-## Running it
+## Getting it running
 
-No server, either:
+No server needed:
 
-1. Double-click `index.html` and open it in browser, or
-2. locally, e.g.:
+1. Double-click `index.html` and open in your browser, or
+
+2. Run a local server, like:
+
    ```bash
+
    python3 -m http.server 8000
+
    ```
+
    then visit `http://localhost:8000`.
 
-## File structure
+## The folder layout
 
 ```
 orbitune/
@@ -61,20 +72,22 @@ orbitune/
 └── README.md
 ```
 
-## How it works, briefly
+## A quick peek under the hood
 
-- **Physics** — each frame, every body sums the gravitational pull of every star (`F = G·m / r²`), integrates velocity and position, and tracks its angle around whichever star dominates its pull. Crossing a full circle triggers a note.
-- **Audio** — a single shared `AudioContext` and master gain feed oscillator voices and a noise buffer, each with its own filter, and stereo panner.
-- **Rendering** — a single 2D canvas is redrawn every frame: nebula glow, twinkling stars, the gravity grid, particle bursts, stars, and orbiting bodies.
+- **Physics**—each frame, every body feels the pull of all stars (`F = G·m / r²`), updates its velocity and position, and tracks its angle around its main star. When it completes a full circle, that’s when a note plays.
 
-## Performance & compatibility
+- **Audio**—using a shared `AudioContext`, it mixes oscillators, noise, filters, and stereo panners to produce the soundscape.
 
-Works in any modern browser (Chrome, Firefox, Safari, Edge). It leans on the Web Audio API's `StereoPannerNode`, which is universal. Star and body counts are capped so the scene stays smooth. (At least for me :D)
+- **Rendering**—a single 2D canvas gets redrawn every frame, showing glowing nebulae, twinkling stars, the gravity grid, particle effects, and orbiting bodies.
 
-## Tuning it
+## Compatibility & performance
 
-If you want to experiment, everything that shapes the feel of the simulation is a named constant at the top of `script.js` — gravitational strength (`G`), orbit distances (`MIN_ORBIT` / `MAX_ORBIT`), population caps (`MAX_SUNS` / `MAX_PLANETS`), and the musical scale (`SCALE`, in semitones from `BASE_FREQ`). Small changes there produce very different personalities. I just liked this version.
+Works smoothly in all modern browsers—Chrome, Firefox, Safari, Edge. It relies on the Web Audio API’s `StereoPannerNode`, which is widely supported. To keep things snappy, the scene caps the number of stars and bodies, but it’s still plenty fun.
+
+## Tuning and customization
+
+Want to tweak the vibe? Everything that influences how it feels is at the top of `script.js`, like gravity strength (`G`), orbit ranges (`MIN_ORBIT`, `MAX_ORBIT`), population limits (`MAX_SUNS`, `MAX_PLANETS`), and the musical scale (`SCALE`, relative to `BASE_FREQ`). Small tweaks there can totally change the mood—personally, I like this version as it is, but feel free to experiment.
 
 ## License
 
-MIT — do anything you like with it, but please mention me :D
+MIT license—feel free to do whatever you like with it, just give me a shoutout!
